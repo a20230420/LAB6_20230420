@@ -22,7 +22,6 @@ public class RegistroController {
     @Autowired
     private UserRepository userRepository;
 
-    @Lazy
     @Autowired
     private PasswordEncoder passwordEncoder;
 

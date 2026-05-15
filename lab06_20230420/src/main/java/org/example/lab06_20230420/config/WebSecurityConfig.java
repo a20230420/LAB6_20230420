@@ -57,14 +57,11 @@ public class WebSecurityConfig {
                 .loginPage("/login")
                 .loginProcessingUrl("/processLogin")
                 .successHandler((request, response, authentication) -> {
-
-                    // Guardar usuario en sesión
                     String username = authentication.getName();
                     userRepository.findByUsername(username).ifPresent(user -> {
                         request.getSession().setAttribute("usuarioLogueado", user);
                     });
 
-                    // Redirigir según URL guardada o según rol
                     DefaultSavedRequest saved = (DefaultSavedRequest)
                             request.getSession().getAttribute("SPRING_SECURITY_SAVED_REQUEST");
 
